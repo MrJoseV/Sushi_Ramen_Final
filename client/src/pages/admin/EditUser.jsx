@@ -53,6 +53,7 @@ const EditUser = () => {
   return (
     <div className="container my-5">
       <div className="d-flex justify-content-between align-items-center mb-4">
+        
         <h1>Editar Usuario</h1>
         <button
           onClick={() => navigate('/admin/users')}

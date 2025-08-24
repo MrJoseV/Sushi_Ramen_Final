@@ -8,6 +8,7 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import ProductReviews from '../components/reviews/ProductReviews';
 import { FaHeart, FaRegHeart, FaShoppingCart, FaStar } from 'react-icons/fa';
 import PropTypes from 'prop-types';
+import { Link } from 'react-router-dom';
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -186,10 +187,17 @@ const ProductDetails = () => {
               disabled={product.stock <= 0}
               aria-label="Añadir al carrito"
             >
+              
+              
               <FaShoppingCart className="me-2" />
               {product.stock > 0 ? 'Añadir al Carrito' : 'Agotado'}
             </button>
+            
+            
           </div>
+          <Link to="/products" className="btn btn-secondary">
+                        Volver
+                      </Link>
         </div>
       </div>
     </div>

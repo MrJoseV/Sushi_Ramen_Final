@@ -43,7 +43,13 @@ const AdminUsers = () => {
   return (
     <div className="container my-5">
       <div className="d-flex justify-content-between align-items-center mb-4">
+        <Link to="/admin" className="btn btn-secondary">
+          Volver
+        </Link>
         <h1>Administrar Usuarios</h1>
+        <Link to="/admin" >
+          
+        </Link>
       </div>
 
       <div className="table-responsive">

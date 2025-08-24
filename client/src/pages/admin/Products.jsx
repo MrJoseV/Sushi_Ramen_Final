@@ -4,12 +4,21 @@ import API from '../../services/api';
 import { toast } from 'react-hot-toast';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { Modal, Button } from 'react-bootstrap';
+import SearchBarAdmin from '../../components/products/SearchBarAdmin';
+import { useSearchParams } from 'react-router-dom';
+
+
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [productToDelete, setProductToDelete] = useState(null);
+   const [searchParams] = useSearchParams();
+   const [allProducts, setAllProducts] = useState([]);
+
+  const searchTerm = searchParams.get('search') || '';
+
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -44,12 +53,23 @@ const AdminProducts = () => {
     setShowDeleteModal(true);
   };
 
+  const filteredProducts = allProducts.filter(product => product.name.toLowerCase().includes(searchTerm.toLowerCase()));
+
   if (loading) return <LoadingSpinner />;
 
   return (
     <div className="container my-5">
       <div className="d-flex justify-content-between align-items-center mb-4">
+         <Link to="/admin" className="btn btn-secondary">
+          Volver
+        </Link>
         <h1>Administrar Productos</h1>
+
+        <div className="col-md-6">
+          <SearchBarAdmin />
+        </div>
+      
+       
         <Link to="/admin/products/new" className="btn btn-primary">
           Añadir Producto
         </Link>
